@@ -15,7 +15,7 @@ BUTTON_Y = screen.get_height() / 2 - BUTTON_HEIGHT / 2
 
 lightsOn = True
 
-button_rect = pygame.Rect(BUTTON_X, BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT),
+button_rect = pygame.Rect(BUTTON_X, BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT)
 
 while running:
     # poll for events
@@ -23,6 +23,11 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            # detect left click
+            if event.button == 1:
+                if button_rect.collidepoint(pygame.mouse.get_pos()):
+                    lightsOn = not lightsOn
 
     # ------------------ RENDERING CODE ------------------
     # fill the screen with a color to wipe away anything from last frame
